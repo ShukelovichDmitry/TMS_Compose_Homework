@@ -13,7 +13,7 @@ data class MyBottomNavigationBarItem(
 )
 
 fun getNavigationBarItems() = listOf(
-    MyBottomNavigationBarItem("${MyNavigationRoutes.NOTES}/false", "Главная", Icons.Default.Home),
-    MyBottomNavigationBarItem("${MyNavigationRoutes.NOTES}/true", "Любимые", Icons.Default.Favorite),
+    MyBottomNavigationBarItem("${MyNavigationRoutes.NOTES}", "Главная", Icons.Default.Home),
+    MyBottomNavigationBarItem("${MyNavigationRoutes.FAVORITES}", "Любимые", Icons.Default.Favorite),
     MyBottomNavigationBarItem(MyNavigationRoutes.SETTINGS.toString(), "Настройки", Icons.Default.Settings)
 )

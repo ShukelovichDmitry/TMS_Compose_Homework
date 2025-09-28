@@ -8,28 +8,36 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.constraintlayout.compose.ConstraintLayout
+import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.tms_android_homework.R
 import com.example.tms_android_homework.data.Note
+import com.example.tms_android_homework.presentation.viewmodels.HomeViewModel
 
 @Composable
-fun HomeScreen(onAddBtnClicked: () -> Unit,
-               onItemClicked: (Note) -> Unit,
-               onFavoriteClicked: (String) -> Unit,
-               noteList: List<Note>) {
+fun HomeScreen(viewModel: HomeViewModel = hiltViewModel(),
+               onAddBtnClicked: () -> Unit,
+               onItemClicked: (Note) -> Unit
+) {
+    viewModel.getAllNotes()
+    val noteList by viewModel.noteList.collectAsState(emptyList())
 
     ConstraintLayout(modifier = Modifier.fillMaxSize()) {
+
         val (list, button) = createRefs()
 
         LazyColumn(modifier = Modifier
             .constrainAs(list) {
             top.linkTo(parent.top)
             start.linkTo(parent.start)
+            bottom.linkTo(button.top)
         }) {
             items(noteList) { note ->
-                NoteScreen(note, onItemClicked, onFavoriteClicked)
+                NoteScreen(note, onItemClicked, viewModel::changeFavorite)
             }
         }
 
