@@ -1,4 +1,4 @@
-package com.example.tms_android_homework.screens
+package com.example.tms_android_homework.presentation.screens
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -33,6 +33,6 @@ fun SettingScreen() {
         )
         TextField(value = "", onValueChange = {})
         TextField(value = "", onValueChange = {})
-        Button(onClick = {}) { Text(stringResource(R.string.save)) }
+        Button(onClick = {}) { Text(stringResource(R.string.save_btn_text)) }
     }
 }

@@ -1,4 +1,4 @@
-package com.example.tms_android_homework.ui.theme
+package com.example.tms_android_homework.presentation.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle
