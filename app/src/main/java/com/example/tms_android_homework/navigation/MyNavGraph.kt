@@ -15,49 +15,64 @@ import com.example.tms_android_homework.presentation.screens.HomeScreen
 import com.example.tms_android_homework.presentation.screens.NoteDetailScreen
 import com.example.tms_android_homework.presentation.screens.SettingScreen
 
+const val NOTES = "notes"
+const val FAVORITES = "favorites"
+const val NOTE = "note"
+const val ADD_ITEM ="add_item"
+const val SETTINGS = "settings"
+
+const val TITLE = "title"
+const val DESCRIPTION = "description"
+const val IMAGE_URL = "imageUrl"
+
 @Composable
 fun MyNavGraph() {
     val navController = rememberNavController()
     Scaffold(bottomBar = { MyBottomNavigationBar(navController) }) { padding ->
         NavHost(
             navController = navController,
-            startDestination = "${MyNavigationRoutes.NOTES}",
+            startDestination = NOTES,
             modifier = Modifier.padding(padding),
         ) {
-            composable(route = "${MyNavigationRoutes.NOTES}") {
-                HomeScreen(onAddBtnClicked = { navController.navigate("${MyNavigationRoutes.ADD_ITEM}") },
+            composable(NOTES) {
+                HomeScreen(onAddBtnClicked = { navController.navigate(ADD_ITEM) },
                     onItemClicked = { note ->
-                        navController.navigate("${MyNavigationRoutes.NOTE}?title=${note.title}&" +
-                                "description=${note.description}&" +
-                                "imageUrl=${note.imageUrl}")
+                        navController.navigate("$NOTE?" +
+                                "$TITLE=${note.title}&" +
+                                "$DESCRIPTION=${note.description}&" +
+                                "$IMAGE_URL=${note.imageUrl}")
                     }
                 )
             }
-            composable(route = "${MyNavigationRoutes.FAVORITES}") {
+            composable(FAVORITES) {
                 FavoritesScreen(onItemClicked = { note ->
-                        navController.navigate("${MyNavigationRoutes.NOTE}?title=${note.title}&" +
-                                "description=${note.description}&" +
-                                "imageUrl=${note.imageUrl}")
+                        navController.navigate("$NOTE?" +
+                                "$TITLE=${note.title}&" +
+                                "$DESCRIPTION=${note.description}&" +
+                                "$IMAGE_URL=${note.imageUrl}")
                     }
                 )
             }
             composable(
-                route = "${MyNavigationRoutes.NOTE}?title={title}&description={description}&imageUrl={imageUrl}",
+                route = "$NOTE?" +
+                        "$TITLE={$TITLE}&" +
+                        "$DESCRIPTION={$DESCRIPTION}&" +
+                        "$IMAGE_URL={$IMAGE_URL}",
                 arguments = listOf(
-                    navArgument("title") { type = NavType.StringType },
-                    navArgument("description") { type = NavType.StringType },
-                    navArgument("imageUrl") { type = NavType.StringType }
+                    navArgument(TITLE) { type = NavType.StringType },
+                    navArgument(DESCRIPTION) { type = NavType.StringType },
+                    navArgument(IMAGE_URL) { type = NavType.StringType }
                 )
             ) {
-                val title = it.arguments?.getString("title").orEmpty()
-                val description = it.arguments?.getString("description").orEmpty()
-                val imageUrl = it.arguments?.getString("imageUrl").orEmpty()
+                val title = it.arguments?.getString(TITLE).orEmpty()
+                val description = it.arguments?.getString(DESCRIPTION).orEmpty()
+                val imageUrl = it.arguments?.getString(IMAGE_URL).orEmpty()
                 NoteDetailScreen(title, description, imageUrl)
             }
-            composable(route = "${MyNavigationRoutes.ADD_ITEM}") {
+            composable(ADD_ITEM) {
                 AddItemScreen()
             }
-            composable("${MyNavigationRoutes.SETTINGS}") {
+            composable(SETTINGS) {
                 SettingScreen()
             }
         }

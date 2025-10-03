@@ -42,6 +42,27 @@ android {
 }
 
 dependencies {
+
+    testImplementation("org.junit.jupiter:junit-jupiter:5.10.0")
+
+    //Coroutines test
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.9.0")
+
+    //Flow test
+    testImplementation("app.cash.turbine:turbine:1.1.0")
+
+    //Mockito
+    testImplementation("org.mockito:mockito-core:5.11.0")
+
+    //Mockito utils
+    testImplementation("org.mockito.kotlin:mockito-kotlin:5.3.1")
+
+    //Robolectic
+    testImplementation("org.robolectric:robolectric:4.12.2")
+
+    //assert utils
+    testImplementation(kotlin("test"))
+
     implementation("androidx.constraintlayout:constraintlayout-compose:1.1.1")
 
     implementation(platform("androidx.compose:compose-bom:2025.09.00"))
