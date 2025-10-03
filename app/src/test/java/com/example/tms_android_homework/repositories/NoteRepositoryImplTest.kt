@@ -13,6 +13,7 @@ import org.mockito.Mockito
 import org.mockito.kotlin.times
 import org.mockito.kotlin.verify
 import org.mockito.kotlin.whenever
+import retrofit2.Response
 import kotlin.test.assertEquals
 
 class NoteRepositoryImplTest {
@@ -70,10 +71,11 @@ class NoteRepositoryImplTest {
     fun `noteRepositoryImpl calls getNotes All Entries`() = runTest {
         whenever(apiService.fetchNotes()).thenReturn(noteList)
         whenever(noteDAO.getNotesCount()).thenReturn(0)
+        whenever(noteDAO.getAllEntities()).thenReturn(noteEntityList)
 
         val res = sut.getNotes(false)
 
-        assertEquals(expected = listOf(notFavoriteNote), actual = res)
+        assertEquals(expected = noteList, actual = res)
         verify(apiService, times(1)).fetchNotes()
         verify(noteDAO, times(1)).getAllEntities()
         verify(noteDAO, times(0)).getFavorites()
@@ -84,6 +86,7 @@ class NoteRepositoryImplTest {
     fun `noteRepositoryImpl calls getNotes Only Favorite`() = runTest {
         whenever(apiService.fetchNotes()).thenReturn(noteList)
         whenever(noteDAO.getNotesCount()).thenReturn(0)
+        whenever(noteDAO.getFavorites()).thenReturn(listOf(favoriteNoteEntity))
 
         val res = sut.getNotes(true)
 
@@ -136,7 +139,7 @@ class NoteRepositoryImplTest {
         )
         whenever(apiService.updateNote(favoriteNote.id, newNote)).thenReturn(favoriteNote)
 
-        val res = sut.addNote(newNote)
+        val res = sut.editNote(favoriteNote.id, newNote)
 
         assertEquals(expected = favoriteNote, actual = res)
 
@@ -146,17 +149,11 @@ class NoteRepositoryImplTest {
 
     @Test
     fun `noteRepositoryImpl calls deleteNote`() = runTest {
-        val newNote = NoteDetailModel(
-            title =  favoriteNote.title,
-            description = favoriteNote.description,
-            imageUrl = favoriteNote.imageUrl,
-            isFavorite = favoriteNote.isFavorite
-        )
-        whenever(apiService.updateNote(favoriteNote.id, newNote)).thenReturn(favoriteNote)
+        whenever(apiService.deleteNote(favoriteNote.id)).thenReturn(Response.success(Unit))
 
-        val res = sut.addNote(newNote)
+        val res = sut.deleteNote(favoriteNote.id)
 
-        assertEquals(expected = favoriteNote, actual = res)
+        assertEquals(expected = true, actual = res)
 
         verify(apiService, times(1)).deleteNote(favoriteNote.id)
         verify(noteDAO, times(1)).deleteEntity(favoriteNote.id)

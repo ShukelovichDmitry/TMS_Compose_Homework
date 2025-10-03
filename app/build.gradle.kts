@@ -57,9 +57,6 @@ dependencies {
     //Mockito utils
     testImplementation("org.mockito.kotlin:mockito-kotlin:5.3.1")
 
-    //Robolectic
-    testImplementation("org.robolectric:robolectric:4.12.2")
-
     //assert utils
     testImplementation(kotlin("test"))
 

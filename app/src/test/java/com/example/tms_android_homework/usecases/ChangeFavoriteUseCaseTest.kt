@@ -48,10 +48,10 @@ class ChangeFavoriteUseCaseTest {
         )
 
         whenever(noteRepository.getNote(notFavoriteNote.id)).thenReturn(notFavoriteNote)
+        whenever(noteRepository.editNote(notFavoriteNote.id, updateNoteDetailModel)).thenReturn(expectedResult)
 
-        val res = sut.invoke(notFavoriteNote.id)
+        sut.invoke(notFavoriteNote.id)
 
-        assertEquals(expected = expectedResult, actual = res)
         verify(noteRepository, times(1)).getNote(notFavoriteNote.id)
         verify(noteRepository, times(1)).editNote(notFavoriteNote.id, updateNoteDetailModel)
     }

@@ -5,4 +5,12 @@ class NoteDetailModel(
     val description: String,
     val imageUrl: String,
     val isFavorite: Boolean
-)
+) {
+    override fun equals(other: Any?): Boolean {
+        val otherNote = other as NoteDetailModel
+        return  this.title == otherNote.title &&
+                this.description == otherNote.description &&
+                this.imageUrl == otherNote.imageUrl &&
+                this.isFavorite == otherNote.isFavorite
+    }
+}
